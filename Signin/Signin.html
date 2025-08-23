@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resgister / Log-In</title>
+    <link  rel="stylesheet" href="style3.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+       <link rel="icon" href="Image/logo5.png" type="image/png">
+        
+</head>
+</head>
+
+<body>
+            <nav>
+            <img src="Image/logo5.png" class="logo2">
+            </nav>
+
+    <div class="container" id="container">
+        <div class="form-container sign-up">
+            <form>
+                <h1>Register</h1>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/" class="icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.google.co.uk/" class="icon"><i class="fab fa-google"></i></a>
+                    <a href="https://x.com/" class="icon"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com/" class="icon"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://github.com/" class="icon"><i class="fab fa-github"></i></a>                 
+                </div>
+                <span>or use your email</span>
+                <input type="text" placeholder="Username" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <input type="password" placeholder="Confirm Password" required>
+                
+                <input type="checkbox" id="terms"><label for="terms">I agree to the <a href="#">Terms & Conditions</a></label>
+
+                <button type="submit">Sign Up</button>
+            </form>
+        </div>
+          <div class="form-container sign-in">
+            <form>
+                <h1>Log-In</h1>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/" class="icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.google.co.uk/" class="icon"><i class="fab fa-google"></i></a>
+                    <a href="https://x.com/" class="icon"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.linkedin.com/" class="icon"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://github.com/" class="icon"><i class="fab fa-github"></i></a>
+                </div>
+                <span>or use your email</span>
+                <input type="email" placeholder="Email or Username" required>
+                <input type="password" placeholder="Password" required>
+                <input type="checkbox" id="remember-me">
+               
+                <label for="remember-me">Remember me</label> <a href="#" class="forgot">Forgot Password?</a>
+                <button type="submit"  >Log-In</button>
+            </form>
+        </div>
+        <div class="toggle-container">
+            <div class="toggle">
+                <div class="toggle-panel toggle-left">
+                    <h1 >Already Have a Account?</h1>
+                    <p  >Welcome Back.<br>Shop once more.</p>
+                    <button  id="login" class="hidden"  >Log-in</button>
+                </div>
+                <div class="toggle">
+                <div class="toggle-panel toggle-right">
+                    <h1>Hello,Friend!</h1>
+                    <p >New here? Sign Up to shop our product</p>
+                    <button   class="hidden" id="register"  >Sign-Up</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+</body>
+
+<script>
+    const registerBtn=document.getElementById('register');
+    const container=document .getElementById('container');
+    const loginBtn=document .getElementById('login');
+    registerBtn.addEventListener('click',
+    ()=>{
+        container.classList.add("active");
+
+    })
+    loginBtn.addEventListener('click',
+    ()=>{
+        container.classList.remove("active");
+
+    })
+
+</script>
+
+
+</html>

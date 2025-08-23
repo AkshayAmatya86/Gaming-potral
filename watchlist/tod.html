@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Watchlist</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="icon" href="/Images2/logo5.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+</head>
+<style>
+    :root {
+        --title-size: 24px;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Poppins', 'sans-serif';
+        background: linear-gradient(135deg, #b50e0e, #2a2a2a);
+    }
+
+
+
+    .flex {
+        display: flex;
+    }
+
+    .wrap {
+        flex-wrap: wrap;
+    }
+
+    .items-center {
+        align-items: center;
+    }
+
+    .justify-center {
+        justify-content: center;
+    }
+
+    .justify-between {
+        justify-content: space-between;
+    }
+
+    .title {
+        font-size: var(--title-size);
+    }
+
+    .badge {
+        padding: 4px 12px;
+        border-radius: 50px;
+        background: rgb(65, 137, 153);
+        border: 1px solid rgba(0, 0, 0, 0.3);
+    }
+
+    .card {
+        border-radius: 16px;
+        padding: 8px;
+        box-shadow: 0 2px 16px rgba(35, 41, 124, 0.666);
+        background-color: rgb(53, 128, 202);
+    }
+
+    .half-width {
+        width: 50%;
+    }
+
+    .full-width {
+        width: 100%;
+    }
+
+    .half-height {
+        height: 50%;
+    }
+
+    .full-height {
+        height: 100%;
+    }
+
+    .aspect-square {
+        aspect-ratio: 1;
+    }
+
+    .btn {
+        background: transparent;
+        border: none;
+        border-radius: 4px;
+        padding: 4px 12px;
+
+        &.primary {
+            background: black;
+            color: white;
+        }
+       
+        &.outline {
+            border: 1px solid black;
+            color: black;
+        }
+    }
+
+
+
+    section {
+        height: 100vh;
+        padding: 32px 12vw;
+
+        .todo-area{
+            gap:16px;
+            width:100%;
+            .todo-column{
+                flex: 1;
+                background:rgba(0,0,0,0.12);
+                color:white ;
+                padding:8px;
+                border-radius: 8px;
+                height:calc(100vh - 120px);
+            }
+            .todo-card{
+                padding:16px;
+                width: 100%;
+                background:rgb(163, 185, 195);
+                color: black;
+                margin-bottom:8px;
+
+                .card-btns{
+                    display: flex;
+                    justify-content: flex-end;
+                    button{
+                        margin-left: 4px;
+                    }
+                }
+            }
+        }
+    }
+
+    .add-dialog{
+        position: fixed;
+        top:0;
+        left:0;
+        height:100vh;
+        width:100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        display: none;
+        animation: fadeIn 0.3s ease-in-out;
+
+        &.appear{
+            display: flex;
+        }
+        .backdrop{
+            position: absolute;
+            height:100%;
+            width:100%;
+            background:rgba(0,0,0,0.12);
+        }
+        .card{
+            padding:16px;
+            background:white;
+            position: relative;
+            /* width:400px; */
+
+            .close-btn{
+                position: absolute;
+                right:16px;
+                top:16px;
+            }
+        }
+
+        .form{
+            display: flex;
+            flex-direction: column;
+            input{
+                margin-bottom: 12px;
+            }
+        }
+        .form-btns{
+            margin-top:16px;
+            justify-content: end;
+             button{
+                padding: 8px 16px;
+                margin-right: 8px;
+            }
+        }
+    }
+
+    input, select{
+        padding:8px 16px;
+        border:1px solid rgba(0,0,0,0.12);
+        border-radius: 8px;
+    }
+       @keyframes fadeIn {
+        from{
+            opacity: 0;
+            transform: translateY(-100px);
+        }to{
+            opacity: 1;
+            transform: translateY(0px);
+        }
+    }
+
+</style>
+
+<body>
+    <section>
+        <div class="title-area flex justify-between">
+            <h1 style="color: wheat;">Product name</h1>
+            <div>
+                <button class="add-task-btn btn aspect-square primary" onclick="toggleDialogBox()">
+                    <i class="material-icons">add</i>
+                </button>
+            </div>
+        </div>
+        <div class="todo-area flex wrap">
+        </div>
+    </section>
+    <div class="add-dialog">
+        <div class="backdrop" onclick="toggleDialogBox()"></div>
+        <div class="card add-task-card">
+            <div class="close-btn" onclick="toggleDialogBox()">
+                <div class="material-icons">close</div>
+            </div>
+            <h1 class="title form-title"> Product status</h1>
+            <form class="form">
+                <input type="text" id="taskTitle" placeholder="Product Name">
+                <select id="taskStatus">
+                    <option value="In warehouse">In warehouse</option>
+                    <option value="Being Shipped">Being Shipped</option>
+                    <option value="Sold">Sold</option>
+                </select>
+                <div class="form-btns flex">
+                    <button class="btn primary confirm-btn" type="submit" >Confirm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+<script>
+    let selectedId = -1;
+    let tasks = [
+         {id:1, title: 'Redmagic 10', status: 'In warehouse'},
+        {id:2, title: 'Sony headphone', status: 'Being Shipped'},
+        {id:3, title: 'Playstation', status: 'Sold'},
+        {id:4, title: 'Samsung s23', status: 'In warehouse'},
+        {id:5, title: 'Macbook pro', status: 'Being Shipped'},
+    ];
+    
+    const toggleDialogBox = ()=>{
+ 
+        document.querySelector('.add-dialog').classList.toggle('appear');
+  
+    }
+
+    const displayTasks = ()=>{
+        const groupedTasks = Object.groupBy(tasks, (task)=> task.status);
+        const statuses = ['In warehouse', 'Being Shipped', 'Sold'];
+           document.querySelector('.todo-area').innerHTML = statuses.map((v)=>`
+            <div class='todo-column'>
+                <div class='title'>${v}</div>
+                ${groupedTasks[v].map((task)=>{
+                return `<div class="todo-card card">
+                <div class="card-title title">
+                    ${task.title}
+                </div>
+                <div class="card-status flex">
+                    <div class="badge">
+                        ${task.status}
+                    </div>
+                </div>
+                <div class="card-btns">
+                    <button onclick='deleteTask(${task.id})' class='outline btn'>Delete</button>  
+                    <button onclick='selectTask(${task.id})' class='primary btn'>Edit</button>  
+                </div>
+            </div>`
+        }).join('')}
+            </div>
+        `).join('')
+    }
+
+    const displayCards = (statusClass, arr)=>{
+        document.querySelector(statusClass).innerHTML = arr.map((task)=>{
+            return `<div class="todo-card card">
+                <div class="card-title title">
+                    ${task.title}
+                </div>
+                <div class="card-status flex">
+                    <div class="badge">
+                        ${task.status}
+                    </div>
+                </div>
+                <div class="card-btns">
+                    <button onclick='deleteTask(${task.id})' class='outline btn'>Delete</button>  
+                    <button onclick='selectTask(${task.id})' class='primary btn'>Edit</button>  
+                </div>
+            </div>`
+        }).join('');
+    }
+
+    const addTask = ()=>{
+        const newTask = {
+            id: (new Date()).getTime(),
+            title: document.querySelector('#taskTitle').value,
+            status: document.querySelector('#taskStatus').value,
+        } 
+        tasks.push(newTask);
+        displayTasks();
+        toggleDialogBox();
+    }
+
+    displayTasks();
+
+    const deleteTask = (id)=>{
+        tasks = tasks.filter(task=> task.id !==id );
+        displayTasks();
+    }
+
+    document.querySelector('.form')
+        .addEventListener('submit',(event)=>{
+            event.preventDefault();
+            if(selectedId === -1){
+                addTask();
+            }else{
+                editTask();
+            }
+    });
+
+    const selectTask = (id)=>{
+        const selectedIndex = tasks.findIndex( v=> v.id === id);
+        document.querySelector('#taskTitle').value = tasks[selectedIndex].title;
+        document.querySelector('#taskStatus').value = tasks[selectedIndex].status;
+        selectedId = id;
+        toggleDialogBox();
+    }
+
+    const editTask = ()=>{
+        const selectedIndex = tasks.findIndex( v=> v.id === selectedId);
+        tasks[selectedIndex].title = document.querySelector('#taskTitle').value;
+        tasks[selectedIndex].status = document.querySelector('#taskStatus').value;
+
+        displayTasks();
+        toggleDialogBox();
+        selectedId= -1;
+    }
+
+</script>
+</html>
