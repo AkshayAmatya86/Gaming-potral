@@ -62,3 +62,5 @@ Gaming Portal is an evolving project. Features and improvements are ongoing.
 ---
 
 **Explore the platform:** [Gaming Portal](https://gaming-potral.ai.studio/)
+AI Assistance :  **Google AI Studio** & **Claude**
+
