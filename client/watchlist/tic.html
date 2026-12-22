@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe Trial — Gaming Portal</title>
+  <link rel="icon" href="/Images2/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/theme.css">
+  <style>
+    .trial-main {
+      padding: 36px 20px 64px;
+      display: flex;
+      justify-content: center;
+    }
+    .trial-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      text-align: center;
+    }
+    .trial-card h1 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .trial-sub {
+      margin: 0 0 18px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .score-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .score-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 8px;
+    }
+    .score-label {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .score-val {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .turn-banner {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      min-height: 24px;
+    }
+    .ttt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 300px;
+      margin: 0 auto 22px;
+    }
+    .ttt-cell {
+      aspect-ratio: 1;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      font-size: 40px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 140ms var(--ease), border-color 140ms var(--ease), transform 120ms var(--ease);
+    }
+    .ttt-cell:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--ink);
+    }
+    .ttt-cell.x {
+      color: var(--accent);
+    }
+    .ttt-cell.o {
+      color: var(--ink);
+    }
+    .ttt-cell.win {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .trial-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div id="gp-header-mount"></div>
+
+  <main class="trial-main">
+    <div class="trial-card">
+      <h1>Tic Tac Toe</h1>
+      <p class="trial-sub">Free instant mini-game while you browse.</p>
+
+      <div class="segmented" style="margin-bottom:6px;">
+        <button type="button" class="active" data-mode="cpu">vs Computer</button>
+        <button type="button" data-mode="pvp">2 Players</button>
+      </div>
+
+      <div class="score-row">
+        <div class="score-box">
+          <div class="score-label">Player X</div>
+          <div class="score-val tabular" id="score-x">0</div>
+        </div>
+        <div class="score-box">
+          <div class="score-label">Draws</div>
+          <div class="score-val tabular" id="score-draw">0</div>
+        </div>
+        <div class="score-box">
+          <div class="score-label" id="label-o">Computer</div>
+          <div class="score-val tabular" id="score-o">0</div>
+        </div>
+      </div>
+
+      <div class="turn-banner" id="turn-banner">Player X's turn</div>
+
+      <div class="ttt-grid" id="ttt-grid" role="grid" aria-label="Tic Tac Toe board"></div>
+
+      <div class="trial-actions">
+        <button type="button" class="btn-primary" id="reset-btn">New Round</button>
+        <a href="/?category=games#catalog" class="btn-secondary">Browse Full Games</a>
+      </div>
+    </div>
+  </main>
+
+  <div id="gp-footer-mount"></div>
+
+  <script type="module">
+    import { initShell } from '/js/shell.js';
+
+    initShell({ active: 'trial' });
+
+    const WIN_LINES = [
+      [0, 1, 2], [3, 4, 5], [6, 7, 8],
+      [0, 3, 6], [1, 4, 7], [2, 5, 8],
+      [0, 4, 8], [2, 4, 6]
+    ];
+
+    let board = Array(9).fill('');
+    let current = 'X';
+    let active = true;
+    let mode = 'cpu';
+    const scores = { X: 0, O: 0, D: 0 };
+
+    const gridEl = document.getElementById('ttt-grid');
+    const bannerEl = document.getElementById('turn-banner');
+    const labelO = document.getElementById('label-o');
+
+    function findWinner(b) {
+      for (const line of WIN_LINES) {
+        const [a, c, d] = line;
+        if (b[a] && b[a] === b[c] && b[c] === b[d]) {
+          return { player: b[a], line };
+        }
+      }
+      if (!b.includes('')) return { player: 'D', line: [] };
+      return null;
+    }
+
+    function renderBoard(winLine = []) {
+      gridEl.innerHTML = board
+        .map(
+          (val, idx) => `
+          <button
+            type="button"
+            class="ttt-cell ${val ? val.toLowerCase() : ''} ${winLine.includes(idx) ? 'win' : ''}"
+            data-idx="${idx}"
+            aria-label="Cell ${idx + 1}${val ? ' occupied by ' + val : ''}"
+            ${val || !active ? 'disabled' : ''}
+          >${val}</button>
+        `
+        )
+        .join('');
+
+      gridEl.querySelectorAll('.ttt-cell').forEach((btn) => {
+        btn.addEventListener('click', () => handleMove(Number(btn.dataset.idx)));
+      });
+
+      document.getElementById('score-x').textContent = String(scores.X);
+      document.getElementById('score-o').textContent = String(scores.O);
+      document.getElementById('score-draw').textContent = String(scores.D);
+    }
+
+    function finishRound(result) {
+      active = false;
+      if (result.player === 'D') {
+        scores.D += 1;
+        bannerEl.textContent = "It's a draw.";
+      } else {
+        scores[result.player] += 1;
+        const name = result.player === 'O' && mode === 'cpu' ? 'Computer' : `Player ${result.player}`;
+        bannerEl.textContent = `${name} wins!`;
+      }
+      renderBoard(result.line);
+    }
+
+    function pickCpuMove() {
+      // Win if possible
+      for (let i = 0; i < 9; i++) {
+        if (!board[i]) {
+          const test = board.slice();
+          test[i] = 'O';
+          if (findWinner(test)?.player === 'O') return i;
+        }
+      }
+      // Block player win
+      for (let i = 0; i < 9; i++) {
+        if (!board[i]) {
+          const test = board.slice();
+          test[i] = 'X';
+          if (findWinner(test)?.player === 'X') return i;
+        }
+      }
+      if (!board[4]) return 4;
+      const open = board.map((v, i) => (v ? -1 : i)).filter((i) => i >= 0);
+      return open[Math.floor(Math.random() * open.length)];
+    }
+
+    function handleMove(idx) {
+      if (!active || board[idx]) return;
+      board[idx] = current;
+      const result = findWinner(board);
+      if (result) {
+        finishRound(result);
+        return;
+      }
+      current = current === 'X' ? 'O' : 'X';
+      bannerEl.textContent = current === 'O' && mode === 'cpu' ? "Computer's turn" : `Player ${current}'s turn`;
+      renderBoard();
+
+      if (mode === 'cpu' && current === 'O' && active) {
+        setTimeout(() => {
+          if (!active || current !== 'O') return;
+          const move = pickCpuMove();
+          if (move !== undefined) handleMove(move);
+        }, 240);
+      }
+    }
+
+    function resetRound() {
+      board = Array(9).fill('');
+      current = 'X';
+      active = true;
+      bannerEl.textContent = "Player X's turn";
+      renderBoard();
+    }
+
+    document.querySelectorAll('[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        mode = btn.dataset.mode;
+        document.querySelectorAll('[data-mode]').forEach((b) =>
+          b.classList.toggle('active', b === btn)
+        );
+        labelO.textContent = mode === 'cpu' ? 'Computer' : 'Player O';
+        resetRound();
+      });
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', resetRound);
+    renderBoard();
+  </script>
+</body>
+</html>

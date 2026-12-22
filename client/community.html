@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaming Community — Gaming Portal</title>
+  <meta name="description" content="Join discussions, share gaming experiences, explore platform categories, and connect with fellow gamers on Gaming Portal.">
+  <link rel="icon" href="/Images2/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/community.css">
+</head>
+<body>
+  <div id="gp-header-mount"></div>
+
+  <main class="comm-wrap">
+    <div class="gp-container">
+      <div class="comm-layout">
+        <!-- Left Rail: 10 Discussion Categories + Platform Categories -->
+        <aside class="comm-rail" id="categories" aria-label="Community navigation">
+          <div class="comm-box">
+            <h3>Categories</h3>
+            <div class="cat-list" id="comm-cat-list"></div>
+          </div>
+
+          <div class="comm-box">
+            <h3>Popular Topics</h3>
+            <div class="topic-list" id="comm-topics"></div>
+          </div>
+        </aside>
+
+        <!-- Center Feed -->
+        <section aria-label="Community discussions">
+          <div class="comm-feed-head">
+            <div class="comm-head-row">
+              <div>
+                <h1 id="comm-heading">Gaming Community</h1>
+                <p id="comm-subheading">Join discussions, share gaming experiences, and connect with fellow gamers.</p>
+              </div>
+              <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <button type="button" class="notif-btn" id="open-notifs-btn">
+                  Notifications <span class="notif-count" id="notif-count">0</span>
+                </button>
+                <button type="button" class="btn-primary" id="new-post-btn">Start a Discussion</button>
+              </div>
+            </div>
+
+            <div class="comm-controls-row">
+              <div class="segmented" role="tablist" aria-label="Discussion sort">
+                <button type="button" class="active" data-feed="trending">Trending</button>
+                <button type="button" data-feed="latest">Latest</button>
+                <button type="button" data-feed="featured">Featured</button>
+                <button type="button" data-feed="announcements">Announcements</button>
+              </div>
+              <input type="search" class="comm-search" id="comm-search" placeholder="Search discussions..." aria-label="Search discussions">
+            </div>
+          </div>
+
+          <div class="post-list" id="post-list"></div>
+        </section>
+
+        <!-- Right Rail: Guidelines, News, Upcoming Releases, Store Picks -->
+        <aside class="comm-right" aria-label="Community guidelines and highlights">
+          <div class="comm-box">
+            <h3>Community Guidelines</h3>
+            <ul class="guideline-list" id="comm-guidelines"></ul>
+          </div>
+
+          <div class="comm-box">
+            <h3>News &amp; Updates</h3>
+            <div id="comm-news"></div>
+          </div>
+
+          <div class="comm-box">
+            <h3>Upcoming Releases</h3>
+            <div id="comm-upcoming"></div>
+          </div>
+
+          <div class="comm-box">
+            <h3>Store Picks</h3>
+            <div id="comm-popular-games"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Create Post Modal -->
+  <div class="modal-backdrop" id="post-modal" role="dialog" aria-modal="true" aria-labelledby="post-modal-title">
+    <div class="modal-card" style="max-width:580px;">
+      <div class="modal-head">
+        <h2 id="post-modal-title">Start a Discussion</h2>
+        <button type="button" class="icon-close" id="post-modal-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="post-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="np-cat">Category</label>
+              <select id="np-cat" required></select>
+            </div>
+            <div class="form-field">
+              <label for="np-product">Link a Game or Product (optional)</label>
+              <select id="np-product"></select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="np-title">Title</label>
+            <input id="np-title" type="text" placeholder="What would you like to discuss?" required>
+          </div>
+          <div class="form-field">
+            <label for="np-body">Details</label>
+            <textarea id="np-body" rows="4" placeholder="Share your question, guide, or gaming experience..." required></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="np-tags">Tags (comma-separated)</label>
+              <input id="np-tags" type="text" placeholder="PC, PlayStation, Guide">
+            </div>
+            <div class="form-field">
+              <label for="np-image">Attach Image (optional)</label>
+              <input id="np-image" type="file" accept="image/*">
+            </div>
+          </div>
+          <div id="np-img-preview"></div>
+          <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+            <button type="button" class="btn-secondary" id="post-cancel">Cancel</button>
+            <button type="submit" class="btn-primary">Publish Discussion</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Public Profile Modal -->
+  <div class="modal-backdrop" id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-card" style="max-width:500px;">
+      <div class="modal-head">
+        <h2 id="profile-modal-title">Community Profile</h2>
+        <button type="button" class="icon-close" id="profile-modal-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="profile-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Notifications Modal -->
+  <div class="modal-backdrop" id="notif-modal" role="dialog" aria-modal="true" aria-labelledby="notif-modal-title">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="modal-head">
+        <h2 id="notif-modal-title">Community Notifications</h2>
+        <button type="button" class="icon-close" id="notif-modal-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="notif-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Report Modal -->
+  <div class="modal-backdrop" id="report-modal" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-head">
+        <h2 id="report-modal-title">Report Discussion</h2>
+        <button type="button" class="icon-close" id="report-modal-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="report-form">
+          <div class="form-field">
+            <label for="rep-reason">Reason</label>
+            <select id="rep-reason">
+              <option value="Spam or promotion">Spam or promotion</option>
+              <option value="Harassment or abuse">Harassment or abuse</option>
+              <option value="Misleading information">Misleading information</option>
+              <option value="Off-topic">Off-topic</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="rep-note">Notes (optional)</label>
+            <textarea id="rep-note" rows="3" placeholder="Tell us what looks wrong..."></textarea>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:10px;">
+            <button type="button" class="btn-secondary" id="report-cancel">Cancel</button>
+            <button type="submit" class="btn-primary">Submit Report</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="gp-footer-mount"></div>
+
+  <script type="module" src="/js/community.js"></script>
+</body>
+</html>

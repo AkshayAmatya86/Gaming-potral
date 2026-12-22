@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In &amp; Register — Gaming Portal</title>
+  <link rel="icon" href="/Images2/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="style3.css">
+</head>
+<body class="auth-body">
+  <header class="auth-header">
+    <div class="gp-container auth-header-inner">
+      <a href="/" class="gp-brand">
+        <svg class="gp-brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#F85606"/>
+          <path d="M12.5 15.5h15a4.5 4.5 0 0 1 4.44 5.24l-.8 4.8a3.2 3.2 0 0 1-5.6 1.5l-2.34-2.54h-6.4l-2.34 2.54a3.2 3.2 0 0 1-5.6-1.5l-.8-4.8A4.5 4.5 0 0 1 12.5 15.5Z" fill="#FFFFFF"/>
+          <rect x="12.2" y="18.6" width="5.2" height="1.8" rx="0.9" fill="#F85606"/>
+          <rect x="13.9" y="16.9" width="1.8" height="5.2" rx="0.9" fill="#F85606"/>
+          <circle cx="24.5" cy="18.4" r="1.25" fill="#F85606"/>
+          <circle cx="27.3" cy="20.4" r="1.25" fill="#F85606"/>
+          <circle cx="24.5" cy="22.1" r="1.25" fill="#F85606"/>
+        </svg>
+        <span>Gaming Portal</span>
+      </a>
+      <a href="/" class="gp-nav-link">Back to Store</a>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-shell">
+      <div class="auth-toolbar">
+        <div class="auth-tabs" role="tablist" aria-label="Account role">
+          <button type="button" class="auth-tab active" data-role="customer" role="tab" aria-selected="true">Customer</button>
+          <button type="button" class="auth-tab" data-role="admin" role="tab" aria-selected="false">Admin</button>
+        </div>
+
+        <div class="auth-subtabs" id="customer-subtabs" role="tablist" aria-label="Customer action">
+          <button type="button" class="auth-subtab active" data-mode="login">Log In</button>
+          <button type="button" class="auth-subtab" data-mode="register">Create Account</button>
+        </div>
+      </div>
+
+      <div class="auth-card" id="auth-card">
+        <div class="auth-forms">
+          <!-- Customer Log In -->
+          <form id="login-form" class="auth-form active" novalidate>
+            <h1>Customer sign in</h1>
+            <p class="auth-subtitle">Access your orders, digital game keys, watchlist, and saved delivery address.</p>
+            <div class="form-error" id="login-error" style="display:none;"></div>
+
+            <div class="form-field">
+              <label for="login-email">Email</label>
+              <input id="login-email" type="email" placeholder="you@example.com" autocomplete="username" required>
+            </div>
+
+            <div class="form-field">
+              <label for="login-password">Password</label>
+              <div class="pw-wrap">
+                <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+                <button type="button" class="pw-toggle" data-toggle-pw="login-password" aria-label="Show password">Show</button>
+              </div>
+            </div>
+
+            <div class="auth-options">
+              <label class="checkbox-label">
+                <input type="checkbox" id="remember-me" checked>
+                <span>Keep me signed in</span>
+              </label>
+              <button type="button" class="link-btn" id="forgot-btn">Forgot password?</button>
+            </div>
+
+            <button type="submit" class="btn-primary auth-submit" id="login-submit-btn">Sign In as Customer</button>
+
+            <div style="display:flex;align-items:center;gap:10px;margin:14px 0;color:var(--ink-muted);font-size:12px;">
+              <span style="flex:1;height:1px;background:var(--border);"></span>
+              <span>OR</span>
+              <span style="flex:1;height:1px;background:var(--border);"></span>
+            </div>
+
+            <button type="button" class="btn-secondary auth-submit" id="google-signin-btn" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;">
+              <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.3-2.04 3l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.48 0-.72-.06-1.41-.19-2.08H12z"/><path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.61-2.44l-3.3-2.56c-.9.6-2.05.97-3.31.97-2.54 0-4.7-1.72-5.47-4.03H3.12v2.64A9.99 9.99 0 0 0 12 22z"/><path fill="#4A90E2" d="M6.53 13.94A6.01 6.01 0 0 1 6.2 12c0-.68.12-1.33.33-1.94V7.42H3.12A9.99 9.99 0 0 0 2 12c0 1.61.39 3.14 1.12 4.58l3.41-2.64z"/><path fill="#FBBC05" d="M12 6.03c1.47 0 2.78.5 3.82 1.5l2.86-2.86C16.95 3.09 14.7 2 12 2A9.99 9.99 0 0 0 3.12 7.42l3.41 2.64C7.3 7.75 9.46 6.03 12 6.03z"/></svg>
+              <span>Continue with Google</span>
+            </button>
+
+            <p class="auth-switch-mobile">
+              New to Gaming Portal?
+              <button type="button" class="link-btn" data-switch="register">Create an account</button>
+            </p>
+          </form>
+
+          <!-- Customer Register -->
+          <form id="register-form" class="auth-form" novalidate>
+            <h1>Create customer account</h1>
+            <p class="auth-subtitle">Faster checkout, instant key history, and Cash on Delivery tracking.</p>
+            <div class="form-error" id="register-error" style="display:none;"></div>
+
+            <div class="form-field">
+              <label for="reg-name">Full name</label>
+              <input id="reg-name" type="text" placeholder="Your full name" autocomplete="name" required>
+            </div>
+
+            <div class="form-field">
+              <label for="reg-email">Email address</label>
+              <input id="reg-email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="reg-password">Password</label>
+                <div class="pw-wrap">
+                  <input id="reg-password" type="password" placeholder="Min. 8 characters" autocomplete="new-password" required>
+                  <button type="button" class="pw-toggle" data-toggle-pw="reg-password" aria-label="Show password">Show</button>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="reg-confirm">Confirm password</label>
+                <input id="reg-confirm" type="password" placeholder="Repeat password" autocomplete="new-password" required>
+              </div>
+            </div>
+
+            <label class="checkbox-label terms-row">
+              <input type="checkbox" id="terms" required>
+              <span>I agree to the store Terms &amp; Privacy Policy.</span>
+            </label>
+
+            <button type="submit" class="btn-primary auth-submit" id="register-submit-btn">Create Customer Account</button>
+
+            <p class="auth-switch-mobile">
+              Already have an account?
+              <button type="button" class="link-btn" data-switch="login">Log in</button>
+            </p>
+          </form>
+
+          <!-- Admin Log In -->
+          <form id="admin-form" class="auth-form" novalidate>
+            <h1 id="admin-heading">Admin console sign in</h1>
+            <p class="auth-subtitle" id="admin-subtitle">Manage products, pricing, orders, shipping statuses, digital keys, and customers.</p>
+            <div class="form-error" id="admin-error" style="display:none;"></div>
+
+            <div class="demo-note" id="admin-setup-banner" style="display:none;background:#fff4ec;border-color:#ffd7bd;color:#9a3412;">
+              <span><strong>First-time setup:</strong> No administrator account exists yet. Create the store owner account below.</span>
+            </div>
+
+            <div class="form-field" id="admin-name-field" style="display:none;">
+              <label for="admin-name">Owner name</label>
+              <input id="admin-name" type="text" placeholder="Store Admin" autocomplete="name">
+            </div>
+
+            <div class="form-field">
+              <label for="admin-email">Admin email</label>
+              <input id="admin-email" type="email" placeholder="you@yourdomain.com" autocomplete="username" required>
+            </div>
+
+            <div class="form-field">
+              <label for="admin-password">Password</label>
+              <div class="pw-wrap">
+                <input id="admin-password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+                <button type="button" class="pw-toggle" data-toggle-pw="admin-password" aria-label="Show password">Show</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-dark auth-submit" id="admin-submit-btn">Open Admin Console</button>
+          </form>
+        </div>
+
+        <aside class="auth-aside" id="auth-aside">
+          <div class="auth-aside-inner">
+            <h2 id="aside-title">Your personal gaming account.</h2>
+            <ul class="auth-benefits" id="aside-list">
+              <li>View all purchased Steam, PSN, and Xbox keys with one-click copy.</li>
+              <li>Track Cash on Delivery orders updated directly by the store team.</li>
+              <li>Save your delivery address for faster repeat checkout.</li>
+            </ul>
+            <a href="/#catalog" class="auth-aside-link">Continue browsing as guest &rarr;</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { api } from '/js/api.js';
+    import { loginAccount, loginWithFirebaseToken, registerAccount } from '/js/store.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const nextUrl = params.get('next');
+    const safeNext = nextUrl && nextUrl.startsWith('/') && !nextUrl.startsWith('//') ? nextUrl : null;
+    const initialRole = params.get('role') === 'admin' ? 'admin' : 'customer';
+
+    const roleTabs = document.querySelectorAll('[data-role]');
+    const modeTabs = document.querySelectorAll('[data-mode]');
+    const customerSubtabs = document.getElementById('customer-subtabs');
+    const loginForm = document.getElementById('login-form');
+    const registerForm = document.getElementById('register-form');
+    const adminForm = document.getElementById('admin-form');
+    const asideTitle = document.getElementById('aside-title');
+    const asideList = document.getElementById('aside-list');
+
+    let currentRole = initialRole;
+    let currentMode = 'login';
+    let adminNeedsSetup = false;
+    let firebaseAuthClient = null;
+    let googleProvider = null;
+
+    async function ensureFirebaseClient() {
+      if (firebaseAuthClient) return { auth: firebaseAuthClient, provider: googleProvider };
+      const cfg = await api.get('/api/auth/config');
+      if (!cfg?.firebaseEnabled || !cfg?.firebase) {
+        throw new Error('Google sign-in is not configured on this server. Please use email and password.');
+      }
+      const [{ initializeApp, getApps }, { getAuth, GoogleAuthProvider }] = await Promise.all([
+        import('https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js'),
+        import('https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js')
+      ]);
+      const app = getApps().length ? getApps()[0] : initializeApp(cfg.firebase);
+      firebaseAuthClient = getAuth(app);
+      googleProvider = new GoogleAuthProvider();
+      return { auth: firebaseAuthClient, provider: googleProvider };
+    }
+
+    async function checkAdminSetupStatus() {
+      try {
+        const res = await api.get('/api/auth/admin-status');
+        adminNeedsSetup = Boolean(res?.needsSetup);
+      } catch {
+        adminNeedsSetup = false;
+      }
+      const banner = document.getElementById('admin-setup-banner');
+      const nameField = document.getElementById('admin-name-field');
+      const heading = document.getElementById('admin-heading');
+      const sub = document.getElementById('admin-subtitle');
+      const btn = document.getElementById('admin-submit-btn');
+      const pw = document.getElementById('admin-password');
+      if (adminNeedsSetup) {
+        banner.style.display = 'flex';
+        nameField.style.display = 'block';
+        heading.textContent = 'Set up Admin account';
+        sub.textContent = 'One-time owner setup. Once created, this screen switches to standard sign-in.';
+        btn.textContent = 'Create Admin Account';
+        pw.placeholder = 'Min. 10 characters';
+      } else {
+        banner.style.display = 'none';
+        nameField.style.display = 'none';
+        heading.textContent = 'Admin console sign in';
+        sub.textContent = 'Manage products, pricing, orders, shipping statuses, digital keys, and customers.';
+        btn.textContent = 'Open Admin Console';
+        pw.placeholder = 'Enter password';
+      }
+    }
+
+    function renderView() {
+      roleTabs.forEach((tab) => {
+        const active = tab.dataset.role === currentRole;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+
+      const isAdminRole = currentRole === 'admin';
+      customerSubtabs.style.display = isAdminRole ? 'none' : 'inline-flex';
+      loginForm.classList.toggle('active', !isAdminRole && currentMode === 'login');
+      registerForm.classList.toggle('active', !isAdminRole && currentMode === 'register');
+      adminForm.classList.toggle('active', isAdminRole);
+
+      modeTabs.forEach((tab) => {
+        tab.classList.toggle('active', tab.dataset.mode === currentMode);
+      });
+
+      if (isAdminRole) {
+        asideTitle.textContent = 'Store operations console.';
+        asideList.innerHTML = `
+          <li>Add, edit, or remove games and hardware in the live PostgreSQL catalog.</li>
+          <li>Verify orders, upload digital keys, and sync delivery statuses.</li>
+          <li>Track real revenue, customers, factory shipments, and community reports.</li>
+        `;
+      } else {
+        asideTitle.textContent = 'Your personal gaming account.';
+        asideList.innerHTML = `
+          <li>View all purchased Steam, PSN, and Xbox keys with one-click copy.</li>
+          <li>Track Cash on Delivery, eSewa, and Khalti orders in real time.</li>
+          <li>Save your delivery address for faster repeat checkout.</li>
+        `;
+      }
+
+      document.getElementById('login-error').style.display = 'none';
+      document.getElementById('register-error').style.display = 'none';
+      document.getElementById('admin-error').style.display = 'none';
+    }
+
+    roleTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        currentRole = tab.dataset.role;
+        renderView();
+      });
+    });
+
+    modeTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        currentMode = tab.dataset.mode;
+        renderView();
+      });
+    });
+
+    document.querySelectorAll('[data-switch]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentRole = 'customer';
+        currentMode = btn.dataset.switch;
+        renderView();
+      });
+    });
+
+    document.querySelectorAll('[data-toggle-pw]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const input = document.getElementById(btn.dataset.togglePw);
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        btn.textContent = show ? 'Hide' : 'Show';
+      });
+    });
+
+    async function handleGoogleAuth(errorElId) {
+      const err = document.getElementById(errorElId);
+      err.style.display = 'none';
+      try {
+        const { auth, provider } = await ensureFirebaseClient();
+        const { signInWithPopup } = await import('https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js');
+        const cred = await signInWithPopup(auth, provider);
+        const idToken = await cred.user.getIdToken();
+        const res = await loginWithFirebaseToken(idToken);
+        if (!res.ok) {
+          err.textContent = res.error;
+          err.style.display = 'block';
+          return;
+        }
+        window.location.href = safeNext && !safeNext.startsWith('/admin') ? safeNext : '/customer.html';
+      } catch (e) {
+        err.textContent = e?.message || 'Google sign-in was cancelled or failed.';
+        err.style.display = 'block';
+      }
+    }
+
+    document.getElementById('google-signin-btn')?.addEventListener('click', () => handleGoogleAuth('login-error'));
+
+    document.getElementById('forgot-btn').addEventListener('click', async () => {
+      const err = document.getElementById('login-error');
+      const email = document.getElementById('login-email').value.trim();
+      err.style.background = '#fff1ea';
+      err.style.color = '#9a3412';
+      if (!email || !email.includes('@')) {
+        err.textContent = 'Enter your email address above, then click Forgot password.';
+        err.style.display = 'block';
+        return;
+      }
+      try {
+        const res = await api.post('/api/auth/forgot-password', { email });
+        err.textContent = res.message || 'Password reset request recorded.';
+      } catch (e) {
+        err.textContent = e.message || 'Unable to process reset request.';
+      }
+      err.style.display = 'block';
+    });
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('login-error');
+      const btn = document.getElementById('login-submit-btn');
+      err.style.background = '';
+      err.style.color = '';
+      err.style.display = 'none';
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      if (!email || !password) {
+        err.textContent = 'Please enter your email and password.';
+        err.style.display = 'block';
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      const res = await loginAccount({ email, password, role: 'customer' });
+      btn.disabled = false;
+      btn.textContent = 'Sign In as Customer';
+      if (!res.ok) {
+        err.textContent = res.error;
+        err.style.display = 'block';
+        return;
+      }
+      window.location.href = safeNext || '/customer.html';
+    });
+
+    registerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('register-error');
+      const btn = document.getElementById('register-submit-btn');
+      err.style.display = 'none';
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const confirm = document.getElementById('reg-confirm').value;
+      const terms = document.getElementById('terms').checked;
+
+      if (!name || !email.includes('@')) {
+        err.textContent = 'Please enter your name and a valid email address.';
+        err.style.display = 'block';
+        return;
+      }
+      if (password.length < 8) {
+        err.textContent = 'Password must be at least 8 characters long.';
+        err.style.display = 'block';
+        return;
+      }
+      if (password !== confirm) {
+        err.textContent = 'Passwords do not match.';
+        err.style.display = 'block';
+        return;
+      }
+      if (!terms) {
+        err.textContent = 'Please agree to the Terms & Privacy Policy.';
+        err.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Creating account...';
+      const res = await registerAccount({ name, email, password });
+      btn.disabled = false;
+      btn.textContent = 'Create Customer Account';
+      if (!res.ok) {
+        err.textContent = res.error;
+        err.style.display = 'block';
+        return;
+      }
+      window.location.href = safeNext || '/customer.html';
+    });
+
+    adminForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = document.getElementById('admin-error');
+      const btn = document.getElementById('admin-submit-btn');
+      err.style.display = 'none';
+      const email = document.getElementById('admin-email').value.trim();
+      const password = document.getElementById('admin-password').value;
+      const name = document.getElementById('admin-name').value.trim() || 'Store Admin';
+
+      if (adminNeedsSetup) {
+        if (!email.includes('@') || password.length < 10) {
+          err.textContent = 'Enter a valid email and a password of at least 10 characters.';
+          err.style.display = 'block';
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = 'Creating Admin...';
+        try {
+          await api.post('/api/auth/admin/bootstrap', { name, email, password });
+          window.location.href = '/admin.html';
+        } catch (ex) {
+          err.textContent = ex.message || 'Setup failed.';
+          err.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = 'Create Admin Account';
+        }
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      const res = await loginAccount({ email, password, role: 'admin' });
+      btn.disabled = false;
+      btn.textContent = 'Open Admin Console';
+      if (!res.ok) {
+        err.textContent = res.error;
+        err.style.display = 'block';
+        return;
+      }
+      window.location.href = safeNext && safeNext.startsWith('/admin') ? safeNext : '/admin.html';
+    });
+
+    renderView();
+    checkAdminSetupStatus();
+  </script>
+</body>
+</html>

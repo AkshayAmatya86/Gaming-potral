@@ -1,0 +1,8 @@
+{
+  "name": "Gaming Portal",
+  "description": "A gaming portal web app featuring the landing page, sign-in/register page, Tic Tac Toe trial game, and product status watchlist.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

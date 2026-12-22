@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Account — Gaming Portal</title>
+  <link rel="icon" href="/Images2/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/portals.css">
+</head>
+<body>
+  <div id="gp-header-mount"></div>
+
+  <main class="cust-wrap">
+    <div class="gp-container">
+      <div class="cust-layout">
+        <aside class="cust-sidebar" aria-label="Account sections">
+          <div class="cust-user-head" id="cust-user-head"></div>
+          <nav class="cust-nav">
+            <button type="button" class="cust-nav-btn active" data-tab="overview">Overview</button>
+            <button type="button" class="cust-nav-btn" data-tab="orders">My Orders</button>
+            <button type="button" class="cust-nav-btn" data-tab="keys">Digital Keys</button>
+            <button type="button" class="cust-nav-btn" data-tab="watchlist">Watchlist</button>
+            <button type="button" class="cust-nav-btn" data-tab="profile">Profile &amp; Address</button>
+          </nav>
+          <div class="cust-sidebar-foot">
+            <a href="/#catalog" class="btn-secondary" style="width:100%;">Continue Shopping</a>
+          </div>
+        </aside>
+
+        <section class="cust-content" id="cust-content"></section>
+      </div>
+    </div>
+  </main>
+
+  <div id="gp-footer-mount"></div>
+
+  <script type="module" src="/js/customer.js"></script>
+</body>
+</html>

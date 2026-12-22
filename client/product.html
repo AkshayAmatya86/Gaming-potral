@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — Gaming Portal</title>
+  <link rel="icon" href="/Images2/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+  <div id="gp-header-mount"></div>
+
+  <main class="pdp-wrap">
+    <div class="gp-container">
+      <nav class="breadcrumb" id="pdp-breadcrumb" aria-label="Breadcrumb"></nav>
+      <div id="pdp-content"></div>
+
+      <section style="margin-top:44px;" id="pdp-reviews-section" hidden>
+        <div class="section-bar">
+          <div>
+            <h2 class="section-heading">Customer Reviews</h2>
+            <p class="section-sub" id="pdp-reviews-sub">No reviews yet.</p>
+          </div>
+        </div>
+        <div class="review-section-grid">
+          <div class="review-panel" id="pdp-reviews-list"></div>
+          <div class="review-panel">
+            <h3 style="margin:0 0 12px; font-size:15.5px; font-weight:700;">Write a Review</h3>
+            <form id="pdp-review-form">
+              <div class="form-field">
+                <label for="rev-author">Your Name</label>
+                <input id="rev-author" type="text" placeholder="Your name" required>
+              </div>
+              <div class="form-field">
+                <label for="rev-rating">Rating</label>
+                <select id="rev-rating">
+                  <option value="5">5 — Excellent</option>
+                  <option value="4">4 — Good</option>
+                  <option value="3">3 — Average</option>
+                  <option value="2">2 — Fair</option>
+                  <option value="1">1 — Poor</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="rev-comment">Your Experience</label>
+                <textarea id="rev-comment" rows="3" placeholder="Share honest feedback about this product..." required></textarea>
+              </div>
+              <button type="submit" class="btn-primary" style="width:100%;">Submit Review</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section style="margin-top:44px;" id="pdp-community-section" hidden>
+        <div class="section-bar">
+          <div>
+            <h2 class="section-heading">Community Discussions</h2>
+            <p class="section-sub">Player questions and tips about this item</p>
+          </div>
+          <a href="/community.html" class="btn-secondary">Visit Community</a>
+        </div>
+        <div class="home-comm-grid" id="pdp-comm-grid"></div>
+      </section>
+
+      <section style="margin-top:44px;" id="pdp-related-section" hidden>
+        <div class="section-bar">
+          <div>
+            <h2 class="section-heading">You may also like</h2>
+          </div>
+          <a href="/#catalog" class="gp-nav-link">View all</a>
+        </div>
+        <div class="product-grid" id="related-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="gp-footer-mount"></div>
+
+  <script type="module">
+    import { fetchProductById, getProducts, renderEmptyState, renderProductVisual } from '/js/catalog.js';
+    import {
+      addToCart,
+      formatDate,
+      formatRs,
+      getCurrentUser,
+      getDiscountPct,
+      isWishlisted,
+      toggleWishlist
+    } from '/js/store.js';
+    import { initShell, openCheckoutModal, openQuickBuy, showToast } from '/js/shell.js';
+    import { COMMUNITY_CATEGORIES } from '/js/communityData.js';
+    import { communityPostsService, reviewsService } from '/js/services.js';
+
+    const shellReady = initShell({ active: 'shop' });
+
+    function escapeText(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get('id');
+    const breadcrumbEl = document.getElementById('pdp-breadcrumb');
+    const contentEl = document.getElementById('pdp-content');
+
+    contentEl.innerHTML = `<div style="padding:48px 0;text-align:center;color:var(--ink-muted);">Loading product...</div>`;
+
+    await shellReady;
+    let product = productId ? await fetchProductById(productId) : null;
+
+    if (!product) {
+      document.title = 'Product Unavailable — Gaming Portal';
+      breadcrumbEl.innerHTML = `<a href="/">Home</a><span aria-hidden="true">/</span><span style="color:var(--ink);font-weight:500;">Store</span>`;
+      contentEl.innerHTML = renderEmptyState({
+        title: 'No products available yet.',
+        message: 'New games and gaming products are coming soon.',
+        icon: 'box',
+        actionsHTML: `
+          <a href="/" class="btn-primary">Back to Store</a>
+          <a href="/community.html" class="btn-secondary">Explore Community</a>
+        `
+      });
+    } else {
+      document.title = `${product.title} — Gaming Portal`;
+      let selectedVariant = product.variants?.[0] || 'Standard';
+      let qty = 1;
+      let currentReviews = Array.isArray(product.reviewsList) ? product.reviewsList : [];
+
+      breadcrumbEl.innerHTML = `
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/?category=${encodeURIComponent(product.category)}#catalog">${escapeText(product.categoryLabel)}</a>
+        <span aria-hidden="true">/</span>
+        <span style="color:var(--ink);font-weight:500;">${escapeText(product.title)}</span>
+      `;
+
+      const disc = getDiscountPct(product.price, product.oldPrice);
+
+      function getSummary() {
+        if (!currentReviews.length) return { count: 0, average: null };
+        const sum = currentReviews.reduce((s, r) => s + Number(r.rating || 0), 0);
+        return { count: currentReviews.length, average: sum / currentReviews.length };
+      }
+
+      function renderPDP() {
+        const saved = isWishlisted(product.id);
+        const summary = getSummary();
+        const outOfStock = Number(product.stockQty || 0) <= 0;
+
+        contentEl.innerHTML = `
+          <div class="pdp-grid">
+            <div class="pdp-gallery ${product.contain ? 'contain' : ''}">
+              ${renderProductVisual(product)}
+            </div>
+            <div>
+              <div class="pdp-meta">${escapeText(product.brand)} · ${escapeText(product.categoryLabel)} · ${escapeText(product.platform)}</div>
+              <h1 class="pdp-title">${escapeText(product.title)}</h1>
+              ${
+                summary.count > 0 && summary.average != null
+                  ? `<div class="product-rating tabular" style="margin-top:10px; font-size:13.5px;">
+                      <span class="star-glyph" aria-hidden="true">&#9733;</span>
+                      <strong style="color:var(--ink);">${summary.average.toFixed(1)}</strong>
+                      <span>(${summary.count} ${summary.count === 1 ? 'review' : 'reviews'})</span>
+                    </div>`
+                  : `<div class="product-rating-empty" style="margin-top:10px; font-size:13px;">No reviews yet. Be the first to share your experience.</div>`
+              }
+
+              <div class="pdp-price-block">
+                <span class="pdp-price tabular">${formatRs(product.price)}</span>
+                ${product.oldPrice ? `<span class="pdp-old-price tabular">${formatRs(product.oldPrice)}</span>` : ''}
+                ${disc > 0 ? `<span class="product-discount tabular">${disc}% off</span>` : ''}
+                <span class="pdp-stock">${escapeText(product.stock || 'Available')}</span>
+              </div>
+
+              <p class="pdp-desc">${escapeText(product.description || 'Product details will appear here.')}</p>
+
+              <div class="quick-compat" style="margin:0 0 20px;">
+                ${
+                  product.type === 'digital'
+                    ? `<strong>Digital Delivery &amp; Compatibility</strong><br>Platform: ${escapeText(product.platform)} · Region: ${escapeText(product.specs?.Region || 'Region details pending')} · Instant key assigned once payment is confirmed.`
+                    : `<strong>Hardware Delivery &amp; Warranty</strong><br>Compatibility: ${escapeText(product.platform)} · 1–3 business days delivery · Cash on Delivery &amp; 7-day easy returns.`
+                }
+              </div>
+
+              ${
+                product.variants?.length
+                  ? `
+                <div class="variant-group">
+                  <div class="variant-label">Option: <span style="color:var(--ink-secondary);font-weight:500;">${escapeText(selectedVariant)}</span></div>
+                  <div class="variant-btns">
+                    ${product.variants
+                      .map(
+                        (v) => `
+                        <button type="button" class="variant-btn ${v === selectedVariant ? 'active' : ''}" data-variant="${escapeText(v)}">${escapeText(v)}</button>
+                      `
+                      )
+                      .join('')}
+                  </div>
+                </div>
+              `
+                  : ''
+              }
+
+              <div class="variant-group">
+                <div class="variant-label">Quantity</div>
+                <div class="qty-stepper" style="height:40px;">
+                  <button type="button" id="pdp-qty-dec" style="width:40px;height:38px;" aria-label="Decrease quantity">−</button>
+                  <span class="tabular" id="pdp-qty-val" style="min-width:40px;">${qty}</span>
+                  <button type="button" id="pdp-qty-inc" style="width:40px;height:38px;" aria-label="Increase quantity">+</button>
+                </div>
+              </div>
+
+              <div class="pdp-buy-row">
+                <button type="button" class="btn-primary" id="pdp-buy-now" ${outOfStock ? 'disabled style="opacity:.6;"' : ''}>${outOfStock ? 'Out of Stock' : 'Buy Now'}</button>
+                <button type="button" class="btn-dark" id="pdp-add-cart" ${outOfStock ? 'disabled style="opacity:.6;"' : ''}>Add to Cart</button>
+                <button type="button" class="btn-secondary" id="pdp-wish">${saved ? 'Saved' : 'Watchlist'}</button>
+              </div>
+
+              <div class="pdp-specs">
+                <h3>Details</h3>
+                <table class="spec-table">
+                  <tbody>
+                    ${Object.entries(product.specs || {})
+                      .map(([k, v]) => `<tr><td>${escapeText(k)}</td><td>${escapeText(v)}</td></tr>`)
+                      .join('')}
+                    <tr>
+                      <td>Delivery</td>
+                      <td>${product.type === 'digital' ? 'Instant key after payment' : '1–3 business days · Cash on Delivery'}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+
+        contentEl.querySelectorAll('[data-variant]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedVariant = btn.dataset.variant;
+            renderPDP();
+          });
+        });
+
+        document.getElementById('pdp-qty-dec')?.addEventListener('click', () => {
+          if (qty > 1) {
+            qty -= 1;
+            document.getElementById('pdp-qty-val').textContent = String(qty);
+          }
+        });
+
+        document.getElementById('pdp-qty-inc')?.addEventListener('click', () => {
+          if (qty < Math.max(1, product.stockQty || 1)) {
+            qty += 1;
+            document.getElementById('pdp-qty-val').textContent = String(qty);
+          }
+        });
+
+        document.getElementById('pdp-add-cart')?.addEventListener('click', async () => {
+          try {
+            await addToCart(product.id, selectedVariant, qty);
+            showToast(`Added ${qty} × ${product.title}`);
+          } catch (err) {
+            showToast(err.message || 'Could not add to cart');
+          }
+        });
+
+        document.getElementById('pdp-buy-now')?.addEventListener('click', async () => {
+          try {
+            await addToCart(product.id, selectedVariant, qty);
+            openCheckoutModal();
+          } catch (err) {
+            showToast(err.message || 'Could not add to cart');
+          }
+        });
+
+        document.getElementById('pdp-wish')?.addEventListener('click', async () => {
+          if (!getCurrentUser()) {
+            showToast('Sign in to save items to your watchlist');
+            return;
+          }
+          try {
+            const nowSaved = await toggleWishlist(product.id);
+            showToast(nowSaved ? 'Saved to watchlist' : 'Removed from watchlist');
+            renderPDP();
+          } catch (err) {
+            showToast(err.message || 'Could not update watchlist');
+          }
+        });
+      }
+
+      function renderReviews() {
+        const section = document.getElementById('pdp-reviews-section');
+        const subEl = document.getElementById('pdp-reviews-sub');
+        const listEl = document.getElementById('pdp-reviews-list');
+        section.hidden = false;
+
+        const summary = getSummary();
+        const user = getCurrentUser();
+        const authorInput = document.getElementById('rev-author');
+        if (authorInput && user?.name) {
+          authorInput.value = user.name;
+          authorInput.readOnly = true;
+        }
+
+        if (currentReviews.length === 0) {
+          subEl.textContent = 'No reviews yet.';
+          listEl.innerHTML = `<div style="padding:28px 8px; text-align:center; color:var(--ink-muted); font-size:14px;">No reviews yet. Be the first to share your experience.</div>`;
+          return;
+        }
+
+        subEl.textContent = `${summary.count} ${summary.count === 1 ? 'review' : 'reviews'} · Average ${summary.average.toFixed(1)} / 5`;
+        listEl.innerHTML = currentReviews
+          .map(
+            (r) => `
+            <div class="review-item">
+              <div class="review-item-head">
+                <strong>${escapeText(r.author)} ${r.verifiedPurchase ? '<span style="font-size:11px;color:var(--success);font-weight:600;margin-left:6px;">Verified Purchase</span>' : ''}</strong>
+                <span class="tabular" style="color:var(--ink-muted); font-size:12.5px;">
+                  <span class="star-glyph" aria-hidden="true">&#9733;</span> ${r.rating}/5 · ${formatDate(r.date || r.createdAt)}
+                </span>
+              </div>
+              <p class="review-item-body">${escapeText(r.comment)}</p>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      document.getElementById('pdp-review-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!getCurrentUser()) {
+          showToast('Please sign in to submit a review');
+          return;
+        }
+        const rating = Number(document.getElementById('rev-rating').value);
+        const comment = document.getElementById('rev-comment').value.trim();
+        if (!comment) return;
+        try {
+          const rev = await reviewsService.create({ productId: product.id, rating, comment });
+          currentReviews.unshift(rev);
+          e.target.reset();
+          renderPDP();
+          renderReviews();
+          showToast('Review submitted');
+        } catch (err) {
+          showToast(err.message || 'Could not submit review');
+        }
+      });
+
+      const commSection = document.getElementById('pdp-community-section');
+      const commGrid = document.getElementById('pdp-comm-grid');
+      commSection.hidden = false;
+      const relatedPosts = await communityPostsService.listByProduct(product.id).catch(() => []);
+      const catMap = Object.fromEntries(COMMUNITY_CATEGORIES.map((c) => [c.id, c.label]));
+
+      if (relatedPosts.length === 0) {
+        commGrid.innerHTML = `
+          <article class="home-comm-card" style="grid-column:1 / -1; flex-direction:row; align-items:center; flex-wrap:wrap;">
+            <div>
+              <h3 class="home-comm-title" style="margin-top:0;">No discussions linked to this item yet</h3>
+              <p class="home-comm-excerpt">Ask about compatibility, setup tips, or compare it with other gear in the Gaming Community.</p>
+            </div>
+            <a href="/community.html" class="btn-primary">Start a discussion</a>
+          </article>
+        `;
+      } else {
+        commGrid.innerHTML = relatedPosts
+          .slice(0, 3)
+          .map((post) => {
+            const catLabel = catMap[post.category] || 'Discussion';
+            const when = formatDate(post.createdAt);
+            return `
+              <article class="home-comm-card">
+                <div>
+                  <div class="home-comm-meta">${escapeText(catLabel)} · ${escapeText(post.displayName || post.author)} · ${escapeText(when)}</div>
+                  <h3 class="home-comm-title">
+                    <a href="/community.html?post=${encodeURIComponent(post.id)}">${escapeText(post.title)}</a>
+                  </h3>
+                  <p class="home-comm-excerpt">${escapeText(post.body)}</p>
+                </div>
+                <div class="home-comm-linked">
+                  <span class="home-comm-meta">${post.likes} likes · ${(post.comments || []).length} comments</span>
+                  <a href="/community.html?post=${encodeURIComponent(post.id)}" style="color:var(--accent);font-weight:700;">Read thread</a>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      const relatedSection = document.getElementById('pdp-related-section');
+      const relatedGrid = document.getElementById('related-grid');
+      const related = getProducts()
+        .filter((p) => p.id !== product.id)
+        .sort((a, b) => (a.category === product.category ? -1 : 1) - (b.category === product.category ? -1 : 1))
+        .slice(0, 4);
+
+      if (related.length > 0) {
+        relatedSection.hidden = false;
+        relatedGrid.innerHTML = related
+          .map(
+            (p) => `
+            <article class="product-card">
+              <a href="/product.html?id=${encodeURIComponent(p.id)}" class="product-media ${p.contain ? 'contain' : ''}">
+                ${renderProductVisual(p)}
+              </a>
+              <div class="product-body">
+                <div class="product-meta">${escapeText(p.categoryLabel)} · ${escapeText(p.platform)}</div>
+                <h3 class="product-title"><a href="/product.html?id=${encodeURIComponent(p.id)}">${escapeText(p.title)}</a></h3>
+                <div class="product-price-row">
+                  <span class="product-price tabular">${formatRs(p.price)}</span>
+                  ${p.oldPrice ? `<span class="product-old-price tabular">${formatRs(p.oldPrice)}</span>` : ''}
+                </div>
+                <div class="product-stock-line">${p.type === 'digital' ? 'Digital key · ' : ''}${escapeText(p.stock)}</div>
+                <div class="product-actions">
+                  <button type="button" class="btn-card-add" data-rel-add="${escapeText(p.id)}">Add to Cart</button>
+                  <button type="button" class="btn-card-buy" data-rel-buy="${escapeText(p.id)}">Quick Buy</button>
+                </div>
+              </div>
+            </article>
+          `
+          )
+          .join('');
+
+        relatedGrid.querySelectorAll('[data-rel-add]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            try {
+              await addToCart(btn.dataset.relAdd);
+              showToast('Added to cart');
+            } catch (err) {
+              showToast(err.message || 'Could not add to cart');
+            }
+          });
+        });
+
+        relatedGrid.querySelectorAll('[data-rel-buy]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            openQuickBuy(btn.dataset.relBuy);
+          });
+        });
+      }
+
+      renderPDP();
+      renderReviews();
+    }
+  </script>
+</body>
+</html>

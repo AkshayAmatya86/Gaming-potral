@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaming Portal — Digital Games &amp; Gaming Gear Store</title>
+  <meta name="description" content="Shop instant digital game keys, controllers, headsets, keyboards, consoles, and gift cards with Cash on Delivery and fast checkout.">
+  <link rel="icon" href="/Images2/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/theme.css">
+</head>
+<body>
+  <div id="gp-header-mount"></div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero-section">
+      <div class="gp-container">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <div class="hero-kicker">Games &amp; Gaming Hardware</div>
+            <h1 class="hero-title">Everything for your setup, priced fairly.</h1>
+            <p class="hero-desc">
+              Instant Steam, PSN, and Xbox keys alongside tested controllers, wireless headsets, mechanical keyboards, and consoles — with Cash on Delivery nationwide.
+            </p>
+            <div class="hero-actions">
+              <a href="#catalog" class="btn-primary">Shop Now</a>
+              <button type="button" class="btn-secondary" id="hero-games-btn">Browse Digital Games</button>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img
+              src="/assets/images/hero_gaming_setup_1797925048692.jpg"
+              alt="Clean modern gaming desk setup with wireless controller, mechanical keyboard, and frameless display"
+              referrerpolicy="no-referrer"
+            >
+          </div>
+        </div>
+
+        <div class="category-strip" id="category-strip" aria-label="Product categories"></div>
+      </div>
+    </section>
+
+    <!-- On Sale & Discounts -->
+    <section class="deals-section" id="deals">
+      <div class="gp-container">
+        <div class="section-bar">
+          <div>
+            <h2 class="section-heading">On Sale &amp; Discounts</h2>
+            <p class="section-sub" id="deals-sub">Price drops across games and gear</p>
+          </div>
+          <button type="button" class="btn-secondary" id="view-all-deals-btn">View all deals</button>
+        </div>
+
+        <div class="product-grid" id="deals-grid"></div>
+      </div>
+    </section>
+
+    <!-- Catalog -->
+    <section class="catalog-section" id="catalog">
+      <div class="gp-container">
+        <div class="section-bar">
+          <div>
+            <h2 class="section-heading" id="catalog-heading">Featured Products</h2>
+            <p class="section-sub" id="catalog-count">0 items available</p>
+          </div>
+
+          <div class="filter-controls">
+            <div class="segmented" role="tablist" aria-label="Product type filter">
+              <button type="button" class="active" data-type="all">All</button>
+              <button type="button" data-type="sale">On Sale</button>
+              <button type="button" data-type="digital">Digital Keys</button>
+              <button type="button" data-type="physical">Hardware</button>
+            </div>
+            <select class="sort-select" id="sort-select" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="discount">Biggest Discount</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- From the Community -->
+    <section class="home-comm-section" id="community-preview">
+      <div class="gp-container">
+        <div class="section-bar">
+          <div>
+            <h2 class="section-heading">From the Community</h2>
+            <p class="section-sub">Discussions, setup advice, and player experiences</p>
+          </div>
+          <a href="/community.html" class="btn-secondary">Explore Community</a>
+        </div>
+        <div class="home-comm-grid" id="home-comm-grid"></div>
+      </div>
+    </section>
+
+    <!-- Trust & Delivery Strip -->
+    <section class="trust-section" id="trust">
+      <div class="gp-container">
+        <div class="trust-grid">
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </span>
+            <div>
+              <div class="trust-title">Instant Digital Delivery</div>
+              <div class="trust-desc">Game keys and top-up codes appear right after checkout.</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>
+            </span>
+            <div>
+              <div class="trust-title">Cash on Delivery</div>
+              <div class="trust-desc">Pay when hardware arrives, or use eSewa, Khalti, and cards.</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            </span>
+            <div>
+              <div class="trust-title">7-Day Easy Returns</div>
+              <div class="trust-desc">Hassle-free replacement for defective or damaged gear.</div>
+            </div>
+          </div>
+          <div class="trust-item">
+            <span class="trust-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <div>
+              <div class="trust-title">Genuine Warranty</div>
+              <div class="trust-desc">Sealed retail hardware and region-verified digital keys.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="gp-footer-mount"></div>
+
+  <script type="module">
+    import { CATEGORIES, getProducts, renderEmptyState, renderProductVisual } from '/js/catalog.js';
+    import {
+      addToCart,
+      formatRs,
+      getCurrentUser,
+      getDiscountPct,
+      isWishlisted,
+      toggleWishlist
+    } from '/js/store.js';
+    import { initShell, openQuickBuy, openQuickPreview, showToast } from '/js/shell.js';
+    import { COMMUNITY_CATEGORIES } from '/js/communityData.js';
+    import { communityPostsService } from '/js/services.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const state = {
+      category: params.get('category') || 'all',
+      type: 'all',
+      sort: 'featured',
+      query: params.get('q') || ''
+    };
+
+    const shellReady = initShell({ active: state.category === 'games' ? 'shop' : 'home' });
+
+    const stripEl = document.getElementById('category-strip');
+    const dealsSectionEl = document.getElementById('deals');
+    const dealsGridEl = document.getElementById('deals-grid');
+    const dealsSubEl = document.getElementById('deals-sub');
+    const gridEl = document.getElementById('product-grid');
+    const headingEl = document.getElementById('catalog-heading');
+    const countEl = document.getElementById('catalog-count');
+    const sortEl = document.getElementById('sort-select');
+
+    if (state.query) {
+      document.querySelectorAll('[data-search-input]').forEach((inp) => {
+        inp.value = state.query;
+      });
+    }
+
+    const HEART_ICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+    const HEART_FILLED = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
+
+    function escapeText(value) {
+      return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    function renderCategories() {
+      const quickCats = CATEGORIES.filter((c) => c.id !== 'all');
+      stripEl.innerHTML = quickCats
+        .map(
+          (cat) => `
+          <button
+            type="button"
+            class="cat-tile ${state.category === cat.id ? 'active' : ''}"
+            data-cat="${cat.id}"
+          >
+            ${escapeText(cat.label)}
+          </button>
+        `
+        )
+        .join('');
+
+      stripEl.querySelectorAll('[data-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.category = state.category === btn.dataset.cat ? 'all' : btn.dataset.cat;
+          renderCategories();
+          renderProducts();
+          document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+
+    function renderCardHTML(p, { showSavings = false } = {}) {
+      const disc = getDiscountPct(p.price, p.oldPrice);
+      const savedAmount = p.oldPrice && p.oldPrice > p.price ? p.oldPrice - p.price : 0;
+      const saved = isWishlisted(p.id);
+      const outOfStock = Number(p.stockQty || 0) <= 0;
+      return `
+        <article class="product-card">
+          <div class="product-media ${p.contain ? 'contain' : ''}">
+            <a href="/product.html?id=${encodeURIComponent(p.id)}" aria-label="${escapeText(p.title)}" style="display:block;width:100%;height:100%;">
+              ${renderProductVisual(p)}
+            </a>
+            <button type="button" class="quick-view-btn" data-preview="${escapeText(p.id)}">Quick Preview</button>
+            <button
+              type="button"
+              class="wish-btn ${saved ? 'saved' : ''}"
+              data-wish="${escapeText(p.id)}"
+              aria-label="${saved ? 'Remove from watchlist' : 'Save to watchlist'}"
+              aria-pressed="${saved}"
+            >
+              ${saved ? HEART_FILLED : HEART_ICON}
+            </button>
+          </div>
+          <div class="product-body">
+            <div class="product-meta">${escapeText(p.categoryLabel)} · ${escapeText(p.platform)}</div>
+            <h3 class="product-title">
+              <a href="/product.html?id=${encodeURIComponent(p.id)}">${escapeText(p.title)}</a>
+            </h3>
+            ${
+              p.reviews > 0 && p.rating != null
+                ? `<div class="product-rating tabular">
+                    <span class="star-glyph" aria-hidden="true">&#9733;</span>
+                    <span>${Number(p.rating).toFixed(1)}</span>
+                    <span>(${p.reviews})</span>
+                    ${showSavings && savedAmount > 0 ? `<span class="deal-save">· Save ${formatRs(savedAmount)}</span>` : ''}
+                  </div>`
+                : `<div class="product-rating-empty">No reviews yet${showSavings && savedAmount > 0 ? ` · <span class="deal-save">Save ${formatRs(savedAmount)}</span>` : ''}</div>`
+            }
+            <div class="product-price-row">
+              <span class="product-price tabular">${formatRs(p.price)}</span>
+              ${p.oldPrice ? `<span class="product-old-price tabular">${formatRs(p.oldPrice)}</span>` : ''}
+              ${disc > 0 ? `<span class="product-discount ${showSavings ? 'deal-pct' : ''} tabular">-${disc}%</span>` : ''}
+            </div>
+            <div class="product-stock-line">${p.type === 'digital' ? 'Digital key · ' : ''}${escapeText(p.stock)}</div>
+            <div class="product-actions">
+              <button type="button" class="btn-card-add" data-add="${escapeText(p.id)}" ${outOfStock ? 'disabled style="opacity:.55;"' : ''}>${outOfStock ? 'Sold Out' : 'Add to Cart'}</button>
+              <button type="button" class="btn-card-buy" data-buy="${escapeText(p.id)}" ${outOfStock ? 'disabled style="opacity:.55;"' : ''}>Quick Buy</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindCardEvents(container) {
+      container.querySelectorAll('[data-add]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          try {
+            await addToCart(btn.dataset.add);
+            btn.textContent = 'Added';
+            btn.classList.add('added');
+            showToast('Added to cart');
+            setTimeout(() => {
+              btn.textContent = 'Add to Cart';
+              btn.classList.remove('added');
+            }, 900);
+          } catch (err) {
+            showToast(err.message || 'Could not add to cart');
+          }
+        });
+      });
+
+      container.querySelectorAll('[data-buy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openQuickBuy(btn.dataset.buy);
+        });
+      });
+
+      container.querySelectorAll('[data-preview]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openQuickPreview(btn.dataset.preview);
+        });
+      });
+
+      container.querySelectorAll('[data-wish]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          if (!getCurrentUser()) {
+            showToast('Sign in to save items to your watchlist');
+            return;
+          }
+          try {
+            const saved = await toggleWishlist(btn.dataset.wish);
+            showToast(saved ? 'Saved to watchlist' : 'Removed from watchlist');
+            renderDeals();
+            renderProducts();
+          } catch (err) {
+            showToast(err.message || 'Could not update watchlist');
+          }
+        });
+      });
+    }
+
+    function renderDeals() {
+      const discounted = getProducts()
+        .filter((p) => p.oldPrice && p.oldPrice > p.price)
+        .sort((a, b) => getDiscountPct(b.price, b.oldPrice) - getDiscountPct(a.price, a.oldPrice));
+
+      if (discounted.length === 0) {
+        dealsSectionEl.style.display = 'none';
+        return;
+      }
+
+      dealsSectionEl.style.display = 'block';
+      const maxPct = getDiscountPct(discounted[0].price, discounted[0].oldPrice);
+      dealsSubEl.textContent = `${discounted.length} discounted ${discounted.length === 1 ? 'item' : 'items'} · Up to ${maxPct}% off`;
+
+      dealsGridEl.innerHTML = discounted
+        .slice(0, 4)
+        .map((p) => renderCardHTML(p, { showSavings: true }))
+        .join('');
+      bindCardEvents(dealsGridEl);
+    }
+
+    function getFilteredProducts() {
+      let list = getProducts().slice();
+
+      if (state.category !== 'all') {
+        list = list.filter((p) => p.category === state.category);
+      }
+      if (state.type === 'sale') {
+        list = list.filter((p) => p.oldPrice && p.oldPrice > p.price);
+      } else if (state.type !== 'all') {
+        list = list.filter((p) => p.type === state.type);
+      }
+      if (state.query.trim()) {
+        const q = state.query.trim().toLowerCase();
+        list = list.filter(
+          (p) =>
+            p.title.toLowerCase().includes(q) ||
+            p.brand.toLowerCase().includes(q) ||
+            p.categoryLabel.toLowerCase().includes(q) ||
+            p.platform.toLowerCase().includes(q)
+        );
+      }
+
+      switch (state.sort) {
+        case 'discount':
+          list.sort((a, b) => getDiscountPct(b.price, b.oldPrice) - getDiscountPct(a.price, a.oldPrice));
+          break;
+        case 'price-asc':
+          list.sort((a, b) => a.price - b.price);
+          break;
+        case 'price-desc':
+          list.sort((a, b) => b.price - a.price);
+          break;
+        case 'rating':
+          list.sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0) || b.reviews - a.reviews);
+          break;
+        default:
+          break;
+      }
+      return list;
+    }
+
+    function renderProducts() {
+      const list = getFilteredProducts();
+      const activeCat = CATEGORIES.find((c) => c.id === state.category);
+
+      if (state.query.trim()) {
+        headingEl.textContent = `Results for "${state.query.trim()}"`;
+      } else if (state.type === 'sale' && state.category === 'all') {
+        headingEl.textContent = 'All Sale & Discounted Items';
+      } else if (activeCat && activeCat.id !== 'all') {
+        headingEl.textContent = activeCat.label;
+      } else {
+        headingEl.textContent = 'Featured Products';
+      }
+
+      countEl.textContent = `${list.length} ${list.length === 1 ? 'item' : 'items'} available`;
+
+      if (list.length === 0) {
+        const allCount = getProducts().length;
+        const hasFilters =
+          state.category !== 'all' || state.type !== 'all' || state.query.trim().length > 0;
+
+        if (allCount === 0 && !hasFilters) {
+          gridEl.innerHTML = renderEmptyState({
+            title: 'No products available yet.',
+            message: 'New games and gaming products are coming soon. Check back shortly or explore the community while we stock the store.',
+            icon: 'box',
+            actionsHTML: `
+              <a href="/community.html" class="btn-primary">Explore Community</a>
+              <a href="/admin.html" class="btn-secondary">Manage Store</a>
+            `
+          });
+        } else {
+          gridEl.innerHTML = renderEmptyState({
+            title: allCount === 0 ? 'No products available yet.' : 'No matching products',
+            message:
+              allCount === 0
+                ? 'New games and gaming products are coming soon.'
+                : 'Try clearing your search or switching to a different category.',
+            icon: 'box',
+            actionsHTML: `<button type="button" class="btn-primary" id="reset-filters-btn">Back to Store</button>`
+          });
+          document.getElementById('reset-filters-btn')?.addEventListener('click', () => {
+            state.category = 'all';
+            state.type = 'all';
+            state.query = '';
+            document.querySelectorAll('[data-search-input]').forEach((i) => (i.value = ''));
+            document.querySelectorAll('[data-type]').forEach((b) => b.classList.toggle('active', b.dataset.type === 'all'));
+            renderCategories();
+            renderProducts();
+          });
+        }
+        return;
+      }
+
+      gridEl.innerHTML = list.map((p) => renderCardHTML(p)).join('');
+      bindCardEvents(gridEl);
+    }
+
+    document.getElementById('view-all-deals-btn')?.addEventListener('click', () => {
+      state.category = 'all';
+      state.type = 'sale';
+      state.sort = 'discount';
+      state.query = '';
+      sortEl.value = 'discount';
+      document.querySelectorAll('[data-search-input]').forEach((i) => (i.value = ''));
+      document.querySelectorAll('[data-type]').forEach((b) =>
+        b.classList.toggle('active', b.dataset.type === 'sale')
+      );
+      renderCategories();
+      renderProducts();
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.getElementById('hero-games-btn')?.addEventListener('click', () => {
+      state.category = 'games';
+      renderCategories();
+      renderProducts();
+      document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    document.querySelectorAll('[data-type]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.type = btn.dataset.type;
+        document.querySelectorAll('[data-type]').forEach((b) =>
+          b.classList.toggle('active', b === btn)
+        );
+        renderProducts();
+      });
+    });
+
+    sortEl.addEventListener('change', () => {
+      state.sort = sortEl.value;
+      renderProducts();
+    });
+
+    window.addEventListener('gp:search-query', (e) => {
+      state.query = e.detail || '';
+      renderProducts();
+    });
+
+    async function renderCommunityPreview() {
+      const commGrid = document.getElementById('home-comm-grid');
+      if (!commGrid) return;
+
+      const products = getProducts();
+      const catMap = Object.fromEntries(COMMUNITY_CATEGORIES.map((c) => [c.id, c.label]));
+      let posts = [];
+      try {
+        posts = (await communityPostsService.list({ filter: 'trending' })).slice(0, 3);
+      } catch {
+        posts = [];
+      }
+
+      if (posts.length === 0) {
+        commGrid.innerHTML = `
+          <div class="comm-welcome-card" style="grid-column:1 / -1;">
+            <h2>Welcome to the Gaming Community.</h2>
+            <p>Be among the first to join discussions, share gaming experiences and connect with fellow gamers.</p>
+            <div class="empty-state-actions">
+              <a href="/community.html" class="btn-primary">Start a Discussion</a>
+              <a href="/community.html#categories" class="btn-secondary">Explore Categories</a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      commGrid.innerHTML = posts
+        .map((post) => {
+          const linked = post.linkedProductId
+            ? products.find((item) => item.id === post.linkedProductId)
+            : null;
+          const catLabel = catMap[post.category] || 'Discussion';
+          const when = new Date(post.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+          return `
+            <article class="home-comm-card">
+              <div>
+                <div class="home-comm-meta">${escapeText(catLabel)} · ${escapeText(post.displayName || post.author)} · ${escapeText(when)}</div>
+                <h3 class="home-comm-title">
+                  <a href="/community.html?post=${encodeURIComponent(post.id)}">${escapeText(post.title)}</a>
+                </h3>
+                <p class="home-comm-excerpt">${escapeText(post.body)}</p>
+              </div>
+              <div class="home-comm-linked">
+                ${
+                  linked
+                    ? `
+                  <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                    <strong style="color:var(--ink);">${escapeText(linked.title)}</strong>
+                    <span class="tabular" style="color:var(--accent);font-weight:700;margin-left:4px;">${formatRs(linked.price)}</span>
+                  </span>
+                  <span style="display:inline-flex;gap:8px;flex-shrink:0;">
+                    <a href="/product.html?id=${encodeURIComponent(linked.id)}" style="color:var(--ink-secondary);font-weight:600;">View</a>
+                    <button type="button" data-comm-buy="${escapeText(linked.id)}" style="border:0;background:transparent;padding:0;color:var(--accent);font-weight:700;cursor:pointer;">Quick Buy</button>
+                  </span>
+                `
+                    : `
+                  <span class="home-comm-meta">${post.likes} likes · ${(post.comments || []).length} comments</span>
+                  <a href="/community.html?post=${encodeURIComponent(post.id)}" style="color:var(--accent);font-weight:700;">Read thread</a>
+                `
+                }
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      commGrid.querySelectorAll('[data-comm-buy]').forEach((btn) => {
+        btn.addEventListener('click', () => openQuickBuy(btn.dataset.commBuy));
+      });
+    }
+
+    window.addEventListener('gp:catalog-change', () => {
+      renderDeals();
+      renderProducts();
+    });
+    window.addEventListener('gp:wishlist-change', () => {
+      renderDeals();
+      renderProducts();
+    });
+
+    renderCategories();
+    renderDeals();
+    renderProducts();
+    shellReady.then(() => {
+      renderDeals();
+      renderProducts();
+      renderCommunityPreview();
+    });
+  </script>
+</body>
+</html>

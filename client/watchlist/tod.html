@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders &amp; Watchlist — Gaming Portal</title>
+  <link rel="icon" href="/Images2/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/theme.css">
+  <style>
+    .board-wrap {
+      padding: 28px 0 56px;
+    }
+    .board-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .board-top h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .board-top p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+    .board-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .board-col {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      min-height: 280px;
+    }
+    .board-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .board-col-count {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .tracker-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .tracker-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+    .tracker-status {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+    .tracker-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .tracker-actions button {
+      padding: 6px 11px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .tracker-actions button.edit-btn {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .tracker-actions button:hover {
+      opacity: 0.88;
+    }
+    .col-empty {
+      font-size: 13px;
+      color: var(--ink-muted);
+      text-align: center;
+      padding: 28px 10px;
+    }
+    .orders-history {
+      margin-bottom: 24px;
+      display: grid;
+      gap: 12px;
+    }
+    .order-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    @media (max-width: 860px) {
+      .board-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="gp-header-mount"></div>
+
+  <main class="board-wrap">
+    <div class="gp-container">
+      <div class="board-top">
+        <div>
+          <h1>Orders &amp; Watchlist</h1>
+          <p>Track deliveries, view instant digital keys, and manage saved items.</p>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <div class="segmented" role="tablist">
+            <button type="button" class="active" data-view="tracker">Order Board</button>
+            <button type="button" data-view="wishlist">Saved Watchlist</button>
+          </div>
+          <button type="button" class="btn-primary" id="add-item-btn">Add Entry</button>
+        </div>
+      </div>
+
+      <div id="recent-orders"></div>
+      <div id="board-view"></div>
+      <div id="wishlist-view" style="display:none;"></div>
+    </div>
+  </main>
+
+  <!-- Add / Edit Entry Modal -->
+  <div class="modal-backdrop" id="entry-modal" role="dialog" aria-modal="true" aria-labelledby="entry-modal-title">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-head">
+        <h2 id="entry-modal-title">Add Order Entry</h2>
+        <button type="button" class="icon-close" id="entry-modal-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="entry-form">
+          <div class="form-field">
+            <label for="entry-title">Product Name</label>
+            <input type="text" id="entry-title" placeholder="e.g. PlayStation 5 Controller" required>
+          </div>
+          <div class="form-field">
+            <label for="entry-status">Status</label>
+            <select id="entry-status">
+              <option value="In warehouse">In warehouse</option>
+              <option value="Being Shipped">Being Shipped</option>
+              <option value="Delivered">Delivered</option>
+            </select>
+          </div>
+          <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:18px;">
+            <button type="button" class="btn-secondary" id="entry-cancel">Cancel</button>
+            <button type="submit" class="btn-primary">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="gp-footer-mount"></div>
+
+  <script type="module">
+    import { getProducts, renderProductVisual } from '/js/catalog.js';
+    import {
+      addToCart,
+      addTrackerItem,
+      deleteTrackerItem,
+      fetchMyOrders,
+      fetchTrackerItems,
+      formatRs,
+      getCurrentUser,
+      getWishlist,
+      toggleWishlist,
+      updateTrackerItem
+    } from '/js/store.js';
+    import { initShell, showToast } from '/js/shell.js';
+
+    const shellReady = initShell({ active: 'orders' });
+
+    const STATUSES = ['In warehouse', 'Being Shipped', 'Delivered'];
+    let items = [];
+    let orders = [];
+    let editingId = -1;
+
+    const modal = document.getElementById('entry-modal');
+    const modalTitle = document.getElementById('entry-modal-title');
+    const form = document.getElementById('entry-form');
+    const titleInput = document.getElementById('entry-title');
+    const statusSelect = document.getElementById('entry-status');
+    const boardView = document.getElementById('board-view');
+    const wishlistView = document.getElementById('wishlist-view');
+    const recentOrdersEl = document.getElementById('recent-orders');
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function openModal(item = null) {
+      if (!getCurrentUser()) {
+        window.location.href = '/Signin/Signin.html?next=' + encodeURIComponent('/watchlist/tod.html');
+        return;
+      }
+      if (item) {
+        editingId = item.id;
+        modalTitle.textContent = 'Update Entry';
+        titleInput.value = item.title;
+        statusSelect.value = STATUSES.includes(item.status) ? item.status : 'In warehouse';
+      } else {
+        editingId = -1;
+        modalTitle.textContent = 'Add Order Entry';
+        form.reset();
+        statusSelect.value = 'In warehouse';
+      }
+      modal.classList.add('open');
+      titleInput.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      editingId = -1;
+    }
+
+    function renderRecentOrders() {
+      if (!getCurrentUser()) {
+        recentOrdersEl.innerHTML = `
+          <div class="empty-state" style="margin-bottom:20px;">
+            <h3>Sign in to view your orders &amp; tracker</h3>
+            <p>Your orders, digital keys, and watchlist are synced securely to your account.</p>
+            <a href="/Signin/Signin.html?next=/watchlist/tod.html" class="btn-primary">Sign In</a>
+          </div>
+        `;
+        return;
+      }
+      if (!orders.length) {
+        recentOrdersEl.innerHTML = '';
+        return;
+      }
+      recentOrdersEl.innerHTML = `
+        <div class="orders-history">
+          ${orders
+            .slice(0, 5)
+            .map(
+              (o) => `
+              <div class="order-row">
+                <div>
+                  <div style="font-size:14.5px;font-weight:700;" class="tabular">${escapeHtml(o.orderId)} · ${formatRs(o.total)}</div>
+                  <div style="font-size:12.5px;color:var(--ink-muted);">
+                    ${(o.items || []).map((i) => `${escapeHtml(i.title)} ×${i.qty}`).join(', ')} · ${escapeHtml(o.paymentMethod)} · ${escapeHtml(o.paymentStatus)}
+                  </div>
+                </div>
+                <span style="font-size:13px;font-weight:600;color:var(--success);">${escapeHtml(o.status)}</span>
+              </div>
+            `
+            )
+            .join('')}
+        </div>
+      `;
+    }
+
+    function renderBoard() {
+      boardView.innerHTML = `
+        <div class="board-columns">
+          ${STATUSES.map((status) => {
+            const group = items.filter((item) => item.status === status);
+            return `
+              <section class="board-col">
+                <div class="board-col-head">
+                  <span>${status}</span>
+                  <span class="board-col-count tabular">${group.length}</span>
+                </div>
+                ${
+                  group.length === 0
+                    ? `<div class="col-empty">No items here yet.</div>`
+                    : group
+                        .map(
+                          (item) => `
+                          <article class="tracker-card">
+                            <div class="tracker-title">${escapeHtml(item.title)}</div>
+                            <div class="tracker-status">${escapeHtml(item.status)}</div>
+                            <div class="tracker-actions">
+                              <button type="button" data-del="${item.id}">Delete</button>
+                              <button type="button" class="edit-btn" data-edit="${item.id}">Edit</button>
+                            </div>
+                          </article>
+                        `
+                        )
+                        .join('')
+                }
+              </section>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      boardView.querySelectorAll('[data-del]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = Number(btn.dataset.del);
+          try {
+            await deleteTrackerItem(id);
+            items = items.filter((item) => item.id !== id);
+            renderBoard();
+            showToast('Entry removed');
+          } catch (err) {
+            showToast(err.message || 'Could not remove entry');
+          }
+        });
+      });
+
+      boardView.querySelectorAll('[data-edit]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.edit);
+          const item = items.find((i) => i.id === id);
+          if (item) openModal(item);
+        });
+      });
+    }
+
+    function renderWishlist() {
+      const savedIds = getWishlist();
+      const savedProducts = getProducts().filter((p) => savedIds.includes(p.id));
+      if (!savedProducts.length) {
+        wishlistView.innerHTML = `
+          <div class="empty-state">
+            <h3>Your watchlist is empty</h3>
+            <p>${getCurrentUser() ? 'Tap the heart icon on any game or product to save it here for quick checkout.' : 'Sign in and tap the heart icon on any item to save it here.'}</p>
+            <a href="${getCurrentUser() ? '/#catalog' : '/Signin/Signin.html?next=/watchlist/tod.html'}" class="btn-primary">${getCurrentUser() ? 'Browse Store' : 'Sign In'}</a>
+          </div>
+        `;
+        return;
+      }
+
+      wishlistView.innerHTML = `
+        <div class="product-grid">
+          ${savedProducts
+            .map(
+              (p) => `
+              <article class="product-card">
+                <a href="/product.html?id=${encodeURIComponent(p.id)}" class="product-media ${p.contain ? 'contain' : ''}">
+                  ${renderProductVisual(p)}
+                </a>
+                <div class="product-body">
+                  <div class="product-meta">${escapeHtml(p.categoryLabel)} · ${escapeHtml(p.platform)}</div>
+                  <h3 class="product-title"><a href="/product.html?id=${encodeURIComponent(p.id)}">${escapeHtml(p.title)}</a></h3>
+                  <div class="product-price-row">
+                    <span class="product-price tabular">${formatRs(p.price)}</span>
+                  </div>
+                  <div class="product-actions">
+                    <button type="button" class="btn-card-add" data-wl-add="${escapeHtml(p.id)}">Add to Cart</button>
+                    <button type="button" class="btn-card-buy" data-wl-rem="${escapeHtml(p.id)}">Remove</button>
+                  </div>
+                </div>
+              </article>
+            `
+            )
+            .join('')}
+        </div>
+      `;
+
+      wishlistView.querySelectorAll('[data-wl-add]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          try {
+            await addToCart(btn.dataset.wlAdd);
+            showToast('Added to cart');
+          } catch (err) {
+            showToast(err.message || 'Could not add to cart');
+          }
+        });
+      });
+
+      wishlistView.querySelectorAll('[data-wl-rem]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          try {
+            await toggleWishlist(btn.dataset.wlRem);
+            renderWishlist();
+            showToast('Removed from watchlist');
+          } catch (err) {
+            showToast(err.message || 'Could not update watchlist');
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll('[data-view]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-view]').forEach((b) =>
+          b.classList.toggle('active', b === btn)
+        );
+        const isTracker = btn.dataset.view === 'tracker';
+        boardView.style.display = isTracker ? 'block' : 'none';
+        recentOrdersEl.style.display = isTracker ? 'block' : 'none';
+        wishlistView.style.display = isTracker ? 'none' : 'block';
+        document.getElementById('add-item-btn').style.display = isTracker ? 'inline-flex' : 'none';
+        if (!isTracker) renderWishlist();
+      });
+    });
+
+    document.getElementById('add-item-btn').addEventListener('click', () => openModal());
+    document.getElementById('entry-modal-close').addEventListener('click', closeModal);
+    document.getElementById('entry-cancel').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = titleInput.value.trim();
+      const status = statusSelect.value;
+      if (!title) return;
+      try {
+        if (editingId === -1) {
+          const created = await addTrackerItem({ title, status });
+          items.unshift(created);
+          showToast('Entry added');
+        } else {
+          const updated = await updateTrackerItem(editingId, { title, status });
+          const idx = items.findIndex((i) => i.id === editingId);
+          if (idx >= 0) items[idx] = updated;
+          showToast('Entry updated');
+        }
+        renderBoard();
+        closeModal();
+      } catch (err) {
+        showToast(err.message || 'Could not save entry');
+      }
+    });
+
+    await shellReady;
+    if (getCurrentUser()) {
+      [orders, items] = await Promise.all([
+        fetchMyOrders().catch(() => []),
+        fetchTrackerItems().catch(() => [])
+      ]);
+    }
+    renderRecentOrders();
+    renderBoard();
+    renderWishlist();
+  </script>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Console — Gaming Portal</title>
+  <link rel="icon" href="/Images2/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/portals.css">
+</head>
+<body class="admin-body">
+  <div id="admin-root"></div>
+
+  <!-- Product Add/Edit Modal -->
+  <div class="modal-backdrop" id="prod-modal" role="dialog" aria-modal="true" aria-labelledby="prod-modal-title">
+    <div class="modal-card" style="max-width:600px;">
+      <div class="modal-head">
+        <h2 id="prod-modal-title">Add Product</h2>
+        <button type="button" class="icon-close" id="prod-modal-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="prod-form">
+          <div class="form-field">
+            <label for="pm-title">Product Title</label>
+            <input id="pm-title" type="text" placeholder="e.g. DualSense Wireless Controller" required>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="pm-brand">Brand / Studio</label>
+              <input id="pm-brand" type="text" placeholder="Sony" required>
+            </div>
+            <div class="form-field">
+              <label for="pm-category">Category</label>
+              <select id="pm-category">
+                <option value="games">Digital Games</option>
+                <option value="controllers">Controllers</option>
+                <option value="audio">Audio</option>
+                <option value="peripherals">Keyboards &amp; Mice</option>
+                <option value="consoles">Consoles</option>
+                <option value="giftcards">Gift Cards</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="pm-type">Product Type</label>
+              <select id="pm-type">
+                <option value="physical">Physical Hardware</option>
+                <option value="digital">Digital Key / Code</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="pm-platform">Platform Label</label>
+              <input id="pm-platform" type="text" placeholder="PC · Steam Key" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="pm-price">Price (Rs.)</label>
+              <input id="pm-price" type="number" min="1" required>
+            </div>
+            <div class="form-field">
+              <label for="pm-old-price">Original Price (optional)</label>
+              <input id="pm-old-price" type="number" min="0" placeholder="Leave blank if no discount">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="pm-stock-label">Availability Label</label>
+              <input id="pm-stock-label" type="text" placeholder="e.g. In stock or Instant key" value="In stock" required>
+            </div>
+            <div class="form-field">
+              <label for="pm-stock-qty">Stock Quantity</label>
+              <input id="pm-stock-qty" type="number" min="0" value="0">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="pm-status">Status</label>
+              <select id="pm-status">
+                <option value="Active">Active</option>
+                <option value="Draft">Draft</option>
+                <option value="Out of stock">Out of stock</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="pm-image">Image URL (optional)</label>
+              <input id="pm-image" type="text" placeholder="https://... or /Images2/...">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="pm-variants">Variants (comma-separated)</label>
+            <input id="pm-variants" type="text" placeholder="Standard, Deluxe">
+          </div>
+          <div class="form-field">
+            <label for="pm-desc">Description</label>
+            <textarea id="pm-desc" rows="3" placeholder="Short clear description for the product page..."></textarea>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+            <button type="button" class="btn-secondary" id="prod-cancel">Cancel</button>
+            <button type="submit" class="btn-primary">Save Product</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Detail Modal -->
+  <div class="modal-backdrop" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+    <div class="modal-card" style="max-width:540px;">
+      <div class="modal-head">
+        <h2 id="order-modal-title">Order Details</h2>
+        <button type="button" class="icon-close" id="order-modal-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="order-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Log Factory Shipment Modal -->
+  <div class="modal-backdrop" id="shipment-modal" role="dialog" aria-modal="true" aria-labelledby="shipment-modal-title">
+    <div class="modal-card" style="max-width:520px;">
+      <div class="modal-head">
+        <h2 id="shipment-modal-title">Log Factory Shipment</h2>
+        <button type="button" class="icon-close" id="shipment-modal-close" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="shipment-form">
+          <div class="form-field">
+            <label for="sm-product">Product</label>
+            <select id="sm-product" required></select>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="sm-factory">Factory / Origin</label>
+              <input id="sm-factory" type="text" placeholder="e.g. Shenzhen Assembly Plant" required>
+            </div>
+            <div class="form-field">
+              <label for="sm-dest">Destination Store</label>
+              <input id="sm-dest" type="text" value="Kathmandu Main Store" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="sm-qty">Units In Route</label>
+              <input id="sm-qty" type="number" min="1" value="20" required>
+            </div>
+            <div class="form-field">
+              <label for="sm-eta">Estimated Arrival</label>
+              <input id="sm-eta" type="date" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="sm-status">Shipment Stage</label>
+            <select id="sm-status">
+              <option value="Manufacturing">Manufacturing</option>
+              <option value="In Transit" selected>In Transit</option>
+              <option value="Customs Clearance">Customs Clearance</option>
+              <option value="Arrived">Arrived</option>
+            </select>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+            <button type="button" class="btn-secondary" id="shipment-cancel">Cancel</button>
+            <button type="submit" class="btn-primary">Save Shipment</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>
